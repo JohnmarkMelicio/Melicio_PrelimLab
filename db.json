@@ -1,9 +1,45 @@
 {
-  "users":[
+  "users": [
     {
-      "id":1,
-      "username":"admin",
-      "password":"1234"
+      "id": 1,
+      "username": "admin",
+      "password": "1234"
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "name": "Laptop",
+      "price": 1200,
+      "description": "High performance laptop"
+    },
+    {
+      "id": 2,
+      "name": "Mouse",
+      "price": 25,
+      "description": "Wireless mouse"
+    }
+  ],
+  "orders": [
+    {
+      "id": 1,
+      "productName": "Laptop",
+      "quantity": 1,
+      "status": "Processing"
+    },
+    {
+      "productName": "shat",
+      "quantity": 1,
+      "status": "Pending",
+      "id": 2
+    }
+  ],
+  "history": [
+    {
+      "id": 1,
+      "productName": "Mouse",
+      "quantity": 2,
+      "date": "2024-03-01"
     }
   ]
 }

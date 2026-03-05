@@ -1,1 +1,149 @@
-<p>myorder works!</p>
+<div class="order-page">
+
+  <!-- PAGE TITLE -->
+  <h2>My Orders</h2>
+
+
+  <!-- ORDER FORM -->
+  <div class="order-form">
+
+    <h3>{{ editingOrder ? 'Edit Order' : 'Place New Order' }}</h3>
+
+    <!-- PRODUCT NAME -->
+    <div class="form-group">
+      <label>Product Name</label>
+      <input
+        type="text"
+        [(ngModel)]="orderForm.productName"
+        placeholder="Enter product name">
+    </div>
+
+
+    <!-- QUANTITY -->
+    <div class="form-group">
+      <label>Quantity</label>
+      <input
+        type="number"
+        [(ngModel)]="orderForm.quantity"
+        placeholder="Enter quantity">
+    </div>
+
+
+    <!-- STATUS -->
+    <div class="form-group">
+      <label>Status</label>
+      <select [(ngModel)]="orderForm.status">
+
+        <option value="Pending">
+          Pending
+        </option>
+
+        <option value="Processing">
+          Processing
+        </option>
+
+        <option value="Delivered">
+          Delivered
+        </option>
+
+      </select>
+    </div>
+
+
+    <!-- BUTTONS -->
+    <div class="buttons">
+
+      <!-- CREATE -->
+      <button
+        *ngIf="!editingOrder"
+        (click)="addOrder()">
+
+        Place Order
+
+      </button>
+
+
+      <!-- UPDATE -->
+      <button
+        *ngIf="editingOrder"
+        (click)="updateOrder()">
+
+        Update Order
+
+      </button>
+
+
+      <!-- CANCEL -->
+      <button
+        *ngIf="editingOrder"
+        class="cancel"
+        (click)="cancelEdit()">
+
+        Cancel
+
+      </button>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- ORDERS TABLE -->
+  <table class="orders-table">
+
+    <thead>
+
+      <tr>
+
+        <th>ID</th>
+        <th>Product</th>
+        <th>Quantity</th>
+        <th>Status</th>
+        <th>Actions</th>
+
+      </tr>
+
+    </thead>
+
+
+    <tbody>
+
+      <tr *ngFor="let order of orders">
+
+        <td>{{order.id}}</td>
+
+        <td>{{order.productName}}</td>
+
+        <td>{{order.quantity}}</td>
+
+        <td>{{order.status}}</td>
+
+        <td>
+
+          <button
+            class="edit"
+            (click)="editOrder(order)">
+
+            Edit
+
+          </button>
+
+
+          <button
+            class="delete"
+            (click)="deleteOrder(order.id)">
+
+            Delete
+
+          </button>
+
+        </td>
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>

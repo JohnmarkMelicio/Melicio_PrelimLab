@@ -1,1 +1,100 @@
-<p>orderhistory works!</p>
+<div class="history-page">
+
+  <!-- PAGE TITLE -->
+  <h2>Order History</h2>
+
+  <!-- HISTORY FORM -->
+  <div class="history-form">
+
+    <h3>{{ editingHistory ? 'Edit History' : 'Add History Record' }}</h3>
+
+    <!-- PRODUCT -->
+    <div class="form-group">
+      <label>Product Name</label>
+      <input type="text"
+             [(ngModel)]="historyForm.productName"
+             placeholder="Enter product name">
+    </div>
+
+    <!-- QUANTITY -->
+    <div class="form-group">
+      <label>Quantity</label>
+      <input type="number"
+             [(ngModel)]="historyForm.quantity">
+    </div>
+
+    <!-- DATE -->
+    <div class="form-group">
+      <label>Date</label>
+      <input type="date"
+             [(ngModel)]="historyForm.date">
+    </div>
+
+    <!-- BUTTONS -->
+    <div class="buttons">
+
+      <button *ngIf="!editingHistory"
+              (click)="addHistory()">
+        Add Record
+      </button>
+
+      <button *ngIf="editingHistory"
+              (click)="updateHistory()">
+        Update Record
+      </button>
+
+      <button *ngIf="editingHistory"
+              class="cancel"
+              (click)="cancelEdit()">
+        Cancel
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- HISTORY TABLE -->
+
+  <table class="history-table">
+
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Product</th>
+        <th>Quantity</th>
+        <th>Date</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let history of historyList">
+
+        <td>{{history.id}}</td>
+        <td>{{history.productName}}</td>
+        <td>{{history.quantity}}</td>
+        <td>{{history.date}}</td>
+
+        <td>
+
+          <button class="edit"
+                  (click)="editHistory(history)">
+            Edit
+          </button>
+
+          <button class="delete"
+                  (click)="deleteHistory(history.id)">
+            Delete
+          </button>
+
+        </td>
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>
