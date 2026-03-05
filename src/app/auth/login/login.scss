@@ -1,0 +1,27 @@
+.login-container{
+  width:300px;
+  margin:120px auto;
+  padding:30px;
+  border-radius:10px;
+  box-shadow:0 0 10px rgba(0,0,0,0.1);
+  text-align:center;
+}
+
+input{
+  width:100%;
+  padding:10px;
+  margin:10px 0;
+}
+
+button{
+  width:100%;
+  padding:10px;
+  background:#1976d2;
+  color:white;
+  border:none;
+  cursor:pointer;
+}
+
+.error{
+  color:red;
+}
