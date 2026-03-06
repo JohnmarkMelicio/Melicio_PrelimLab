@@ -1,15 +1,12 @@
 <div class="order-page">
 
-  <!-- PAGE TITLE -->
   <h2>My Orders</h2>
 
 
-  <!-- ORDER FORM -->
   <div class="order-form">
 
     <h3>{{ editingOrder ? 'Edit Order' : 'Place New Order' }}</h3>
 
-    <!-- PRODUCT NAME -->
     <div class="form-group">
       <label>Product Name</label>
       <input
@@ -18,8 +15,6 @@
         placeholder="Enter product name">
     </div>
 
-
-    <!-- QUANTITY -->
     <div class="form-group">
       <label>Quantity</label>
       <input
@@ -29,7 +24,6 @@
     </div>
 
 
-    <!-- STATUS -->
     <div class="form-group">
       <label>Status</label>
       <select [(ngModel)]="orderForm.status">
@@ -50,10 +44,8 @@
     </div>
 
 
-    <!-- BUTTONS -->
     <div class="buttons">
 
-      <!-- CREATE -->
       <button
         *ngIf="!editingOrder"
         (click)="addOrder()">
@@ -62,8 +54,6 @@
 
       </button>
 
-
-      <!-- UPDATE -->
       <button
         *ngIf="editingOrder"
         (click)="updateOrder()">
@@ -72,8 +62,6 @@
 
       </button>
 
-
-      <!-- CANCEL -->
       <button
         *ngIf="editingOrder"
         class="cancel"
@@ -87,9 +75,6 @@
 
   </div>
 
-
-
-  <!-- ORDERS TABLE -->
   <table class="orders-table">
 
     <thead>
