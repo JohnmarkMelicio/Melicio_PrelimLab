@@ -8,16 +8,22 @@
   ],
   "products": [
     {
-      "id": 1,
-      "name": "Laptop",
-      "price": 1200,
-      "description": "High performance laptop"
-    },
-    {
       "id": 2,
       "name": "Mouse",
       "price": 25,
-      "description": "Wireless mouse"
+      "description": "Wireless"
+    },
+    {
+      "name": "Keyboard",
+      "price": 1000,
+      "description": "Wireless",
+      "id": 3
+    },
+    {
+      "name": "Monitor",
+      "price": 1500,
+      "description": "24 inc",
+      "id": 4
     }
   ],
   "orders": [
