@@ -24,6 +24,12 @@
       "price": 1500,
       "description": "24 inc",
       "id": 4
+    },
+    {
+      "name": "Speaker",
+      "price": 1500,
+      "description": "JBL",
+      "id": 5
     }
   ],
   "orders": [

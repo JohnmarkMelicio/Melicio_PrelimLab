@@ -1,12 +1,11 @@
 import { Component, OnInit } from '@angular/core';
-import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-
+import { ProductsService } from '../../../services/products';
 @Component({
   selector: 'app-productslist',
   standalone: true,
-  imports: [CommonModule, FormsModule, HttpClientModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './productslist.html',
   styleUrls: ['./productslist.scss']
 })
@@ -23,16 +22,14 @@ export class Productslist implements OnInit {
     description:''
   }
 
-  api = "http://localhost:3000/products"
-
-  constructor(private http:HttpClient){}
+  constructor(private productService:ProductsService){}
 
   ngOnInit(){
     this.loadProducts()
   }
 
   loadProducts(){
-    this.http.get<any[]>(this.api)
+    this.productService.getProducts()
     .subscribe(data=>{
       this.products = data
     })
@@ -40,7 +37,7 @@ export class Productslist implements OnInit {
 
   addProduct(){
 
-    this.http.post(this.api,this.productForm)
+    this.productService.addProduct(this.productForm)
     .subscribe(()=>{
       this.loadProducts()
       this.resetForm()
@@ -57,7 +54,7 @@ export class Productslist implements OnInit {
 
   updateProduct(){
 
-    this.http.put(`${this.api}/${this.editingProduct.id}`,this.productForm)
+    this.productService.updateProduct(this.editingProduct.id,this.productForm)
     .subscribe(()=>{
       this.loadProducts()
       this.cancelEdit()
@@ -67,7 +64,7 @@ export class Productslist implements OnInit {
 
   deleteProduct(id:number){
 
-    this.http.delete(`${this.api}/${id}`)
+    this.productService.deleteProduct(id)
     .subscribe(()=>{
       this.loadProducts()
     })
